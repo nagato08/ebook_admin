@@ -8,8 +8,10 @@ WORKDIR /app
 ARG NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
 
+# npm install (pas ci): Tailwind 4 a des binaires natifs en optionalDependencies
+# par plateforme -> npm ci strict echoue, npm install resout les bons (Linux).
 COPY package*.json ./
-RUN npm ci
+RUN npm install --no-audit --no-fund
 
 COPY . .
 RUN npm run build
