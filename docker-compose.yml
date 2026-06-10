@@ -1,0 +1,11 @@
+services:
+  admin:
+    build:
+      context: .
+      args:
+        # URL du backend appelee par le NAVIGATEUR. En prod: https://api.bookmarkerfast.com
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3001}
+    restart: unless-stopped
+    # Port hote 3003 en local (evite le clash avec le front sur 3000).
+    ports:
+      - "3003:3000"

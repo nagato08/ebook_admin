@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
+/*
+  Panel admin — thème "control room" dark only.
+  Distinct de l'app publique (éditorial clair) : surfaces slate, hairlines,
+  chiffres tabulaires mono, accent violet (écho marque) + sémantique statuts.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0a0c10; /* fond le plus profond */
+  --surface: #111419; /* cartes / panneaux */
+  --surface-2: #161a21; /* surface surélevée (hover, header table) */
+  --line: #232830; /* bordures hairline */
+  --line-soft: #1b1f26;
+
+  --ink: #e7eaee; /* texte principal */
+  --ink-soft: #9aa2ad; /* texte secondaire (>= 4.5:1 sur surface) */
+  --ink-dim: #6b7280; /* texte tertiaire / placeholders */
+
+  --brand: #a78bfa; /* violet — accent marque (nav active, focus) */
+  --brand-strong: #8b5cf6;
+  --brand-tint: #1c1830; /* fond violet sombre (badges, halo) */
+
+  --money: #34d399; /* émeraude — payé / succès / revenus */
+  --money-tint: #0f2820;
+  --pending: #fbbf24; /* ambre — en attente */
+  --pending-tint: #2a2310;
+  --danger: #f87171; /* rouge — échec / rejet */
+  --danger-tint: #2a1718;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-dim: var(--ink-dim);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-tint: var(--brand-tint);
+  --color-money: var(--money);
+  --color-money-tint: var(--money-tint);
+  --color-pending: var(--pending);
+  --color-pending-tint: var(--pending-tint);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--line);
+}
+
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Chiffres tabulaires pour les colonnes de données (montants, compteurs). */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Révélation douce au chargement */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbar discrète (dark) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
 }

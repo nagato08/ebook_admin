@@ -1,0 +1,17 @@
+# Override PRODUCTION (VPS derriere Nginx Proxy Manager).
+# Usage sur le VPS :
+#   PROXY_NETWORK=web NEXT_PUBLIC_API_URL=https://api.bookmarkerfast.com \
+#     docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+
+services:
+  admin:
+    container_name: ebook-admin
+    networks:
+      - proxy
+    # NPM joint le conteneur via le reseau "proxy" -> pas de port sur l'hote.
+    ports: !reset []
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-proxy}
